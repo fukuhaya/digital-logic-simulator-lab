@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Circuit Simulator Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Digital Circuit Simulator Lab</h1>
+    <p>
+      入力スイッチを切り替えて、基本論理ゲートの出力を確認する学習用シミュレータです。
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Input Switches</h2>
+
+      <div class="switch-area">
+        <div class="switch-card">
+          <p>Input A</p>
+          <button id="toggleA" class="switch-button">0</button>
+        </div>
+
+        <div class="switch-card">
+          <p>Input B</p>
+          <button id="toggleB" class="switch-button">0</button>
+        </div>
+      </div>
+
+      <button id="resetButton" class="reset-button">Reset</button>
+    </section>
+
+    <section class="panel">
+      <h2>Logic Gate Outputs</h2>
+
+      <div class="gate-grid">
+        <div class="gate-card">
+          <h3>AND</h3>
+          <p>A · B</p>
+          <div id="andOutput" class="led">0</div>
+        </div>
+
+        <div class="gate-card">
+          <h3>OR</h3>
+          <p>A + B</p>
+          <div id="orOutput" class="led">0</div>
+        </div>
+
+        <div class="gate-card">
+          <h3>XOR</h3>
+          <p>A ⊕ B</p>
+          <div id="xorOutput" class="led">0</div>
+        </div>
+
+        <div class="gate-card">
+          <h3>NAND</h3>
+          <p>NOT(A · B)</p>
+          <div id="nandOutput" class="led">1</div>
+        </div>
+
+        <div class="gate-card">
+          <h3>NOR</h3>
+          <p>NOT(A + B)</p>
+          <div id="norOutput" class="led">1</div>
+        </div>
+
+        <div class="gate-card">
+          <h3>NOT A</h3>
+          <p>¬A</p>
+          <div id="notAOutput" class="led">1</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Truth Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>A</th>
+            <th>B</th>
+            <th>AND</th>
+            <th>OR</th>
+            <th>XOR</th>
+            <th>NAND</th>
+            <th>NOR</th>
+          </tr>
+        </thead>
+        <tbody id="truthTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Notes</h2>
+      <ul>
+        <li>ANDは、AとBが両方1のときだけ1になります。</li>
+        <li>ORは、AまたはBのどちらかが1なら1になります。</li>
+        <li>XORは、AとBが異なるときだけ1になります。</li>
+        <li>NANDとNORは、ANDやORの出力を反転したものです。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
